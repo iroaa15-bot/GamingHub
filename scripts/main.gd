@@ -2009,25 +2009,18 @@ func _add_unique_game_catalog() -> void:
  var catalog_order: Array=PublishedContent.catalog_order()
  if 0 in catalog_order:
   catalog_order.erase(0);catalog_order.push_front(0)
- var primary_count: int=int(PublishedContent.settings.get("primary_count",catalog_order.size()))
  var grid := GridContainer.new()
  grid.name="UnifiedGameCatalog";grid.columns=columns
+ grid.add_theme_constant_override("h_separation",8)
+ grid.add_theme_constant_override("v_separation",8)
  root.add_child(grid)
  var previews: Array[String]=["tiger","pyramids","banana","camera","lighthouse","eiffel","violin","dolphin","penguin","bicycle"]
  var favorites: Array=profile.get("favorites",[])
- # The full local catalog is visible; validated remote ordering remains supported.
- for index in catalog_order.slice(0,primary_count):
+ # Show all enabled games directly. Validated remote order, enabled games and
+ # column settings still apply; primary_count no longer hides playable games.
+ for index in catalog_order:
   var tile := make_game_tile(index,previews[index],index in favorites)
   tile.set_meta("game_id",index);grid.add_child(tile)
- var more := GridContainer.new()
- more.name="MoreOriginalGames";more.columns=columns;more.visible=false
- if catalog_order.size()>primary_count:
-  var toggle := button(tr_ui("المزيد من الألعاب • %d", "MORE GAMES • %d") % (catalog_order.size()-primary_count),func():more.visible=not more.visible,PANEL)
-  toggle.set_meta("more_original_games",true)
- root.add_child(more)
- for index in catalog_order.slice(primary_count):
-  var tile := make_game_tile(index,previews[index],index in favorites)
-  tile.set_meta("game_id",index);more.add_child(tile)
 
 func _add_social_game_catalog() -> void:
  label(tr_ui("قعدة الصحاب","Friends gathering"),22)

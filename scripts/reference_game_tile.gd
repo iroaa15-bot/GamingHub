@@ -17,7 +17,7 @@ static func make(main: Control, index: int, art_id: String, favorite: bool) -> P
  action.name = "GameAction"
  action.set_meta("reference_game_tile", true)
  action.tooltip_text = main.game_subtitle(index)
- action.custom_minimum_size = Vector2(0, 140 if main.reading_scale >= 1.25 else 112)
+ action.custom_minimum_size = Vector2(0, 140 if main.reading_scale >= 1.25 else 100)
  action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
  var fill := Color(FILLS[index % FILLS.size()])
  var edge := Color(EDGES[index % EDGES.size()])
@@ -45,7 +45,7 @@ static func make(main: Control, index: int, art_id: String, favorite: bool) -> P
  art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
  art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
  art.size_flags_vertical = Control.SIZE_EXPAND_FILL
- art.custom_minimum_size.y = 50
+ art.custom_minimum_size.y = 46
  art.mouse_filter = Control.MOUSE_FILTER_IGNORE
  column.add_child(art)
  var caption := Label.new()
@@ -54,7 +54,7 @@ static func make(main: Control, index: int, art_id: String, favorite: bool) -> P
  caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
  caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
  caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
- caption.add_theme_font_size_override("font_size", int(14 * main.reading_scale))
+ caption.add_theme_font_size_override("font_size", int(16 * main.reading_scale))
  caption.add_theme_color_override("font_color", Color.WHITE)
  caption.add_theme_color_override("font_shadow_color", Color("061033"))
  caption.add_theme_constant_override("shadow_offset_y", 2)

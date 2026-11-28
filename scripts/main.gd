@@ -2170,15 +2170,17 @@ func show_modes(index: int) -> void:
  var gap := Control.new()
  gap.custom_minimum_size.y = 16
  root.add_child(gap)
- var friends:=button(tr_ui("غرف الأصدقاء","Friend rooms"),_open_friend_rooms,GOLD)
+ var friends:=button(tr_ui("غرف الأصدقاء","Friend rooms"),_open_friend_rooms,GREEN)
  friends.icon=VisualSkin.menu_icon("player");friends.expand_icon=true
  friends.add_theme_constant_override("icon_max_width",27)
  friends.set_meta("mode_action","friends")
  friends.disabled=age_group in ["under13","unknown"]
  if friends.disabled:friends.tooltip_text=tr_ui("الغرف غير متاحة لهذه الفئة العمرية؛ اللعب المحلي متاح.","Rooms are unavailable for this age group; offline play is available.")
- var local:=button(tr_ui("اللعب بدون إنترنت","Play offline"),_start_offline_mode,ACCENT)
+ var local:=button(tr_ui("اللعب بدون إنترنت","Play offline"),_start_offline_mode,GOLD)
+ local.icon=VisualSkin.menu_icon("gamepad");local.expand_icon=true
+ local.add_theme_constant_override("icon_max_width",27)
  local.set_meta("mode_action","offline")
- var back:=button(tr_ui("قائمة الألعاب","Games menu"),show_games_list_v2,PANEL)
+ var back:=button(tr_ui("قائمة الألعاب","Games menu"),show_games_list_v2,ACCENT)
  back.icon=VisualSkin.menu_icon("back");back.expand_icon=true
  back.add_theme_constant_override("icon_max_width",24)
  back.set_meta("mode_action","games")

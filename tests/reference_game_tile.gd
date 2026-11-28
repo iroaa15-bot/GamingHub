@@ -22,6 +22,13 @@ func run() -> void:
    action.pressed.emit()
    await process_frame; await process_frame
    assert(main.game == index)
+   var routes := {}
+   for control in main.root.find_children("*","Button",true,false):
+    if control.has_meta("mode_action"):routes[control.get_meta("mode_action")]=control
+   assert(routes.size()==3 and routes.has("friends") and routes.has("offline") and routes.has("games"))
+   assert(routes.friends.get_meta("menu_tone")=="teal" and routes.friends.icon!=null)
+   assert(routes.offline.get_meta("menu_tone")=="gold" and routes.offline.icon!=null)
+   assert(routes.games.get_meta("menu_tone")=="violet")
  print("REFERENCE_GAME_TILE_PASS: 10 actual routes AR/EN")
  main.queue_free();await process_frame
  quit()

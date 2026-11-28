@@ -2040,6 +2040,7 @@ func _add_social_game_catalog() -> void:
   var scene_path: String="res://scenes/"+str(entry[2])+".tscn"
   var item:=button(tr_ui(entry[0],entry[1]),func():get_tree().change_scene_to_file.call_deferred(scene_path),PANEL)
   item.set_meta("social_game_id",index)
+  load("res://scripts/social_catalog_art.gd").decorate(item,index,reading_scale)
   item.reparent(social_grid)
 
 func _home_activity_section(title: String, entries: Array) -> void:

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "file_count": 1866,
+  "file_count": 1868,
   "sha256": {
     ".github/workflows/deploy-pages.yml": "db138ed1276b99cd30d879944f79a1b6c3fabf9b7c3b0ddc48f83313b471f507",
     ".github/workflows/godot-checks.yml": "69705e0e2f5651aa59cc488e4efac298cd0841dc96f18e16c3eafac5d683bf1d",
@@ -8,7 +8,7 @@
     ".github/workflows/integrated-identity.yml": "58154437b7d265db4191c33d4864b2d237fc236dc7dfe365db0f3e558e908c91",
     ".github/workflows/party-android-experimental.yml": "61665a8dd7b5aef981f67b53770c4f4e13526d8e8129dcbf4c4eff6cee05d248",
     ".github/workflows/party-home-validation.yml": "6b9b77c799940dfdd373ca4c549203691599b6a5e6f8c12185e9377998e0967b",
-    ".github/workflows/party-play-ux.yml": "abe209d0294b0f371657ad98ae493a0b28b899db4bff71c980cb4a86ab22b15c",
+    ".github/workflows/party-play-ux.yml": "cb2e026f130ddb14386771a54b6d998a6dbd2b72abca02ebc8748b2cda5d6fc1",
     ".github/workflows/photo-duel-validation.yml": "4bcbe76b20d2a3e067bb8f2dd1423fc9b14ddc67ebd04bbd2c55916036103199",
     ".github/workflows/remote-multiplayer-smoke.yml": "36eb62f50365c8f50bf7b562b2706d467372b274e151e3b6bbe6ce02669aa941",
     ".github/workflows/validate-content.yml": "47038cb062f591bf2ea5c3b5453f4ebf2982e683dab6bae4db203979523592a1",
@@ -1456,7 +1456,7 @@
     "scripts/live_ops.gd.uid": "ae3219c6457574fdf276f6a3680d2a40d44546a986c09e0559fed6a55d79d0fb",
     "scripts/local_player_setup.gd": "932d150fdc1952c92b0a8403e858631cdac2d57ceebe6ae44fb017fe736ceabc",
     "scripts/local_player_setup.gd.uid": "b1da7790360e6e8e7075a4a70576b5b17a2b2c8bd028ea589134214e9fa7daf7",
-    "scripts/main.gd": "383b2f909576883ee32c04f8c5ac1f17fa183c00c1d3b272ac5f2554aa858dfe",
+    "scripts/main.gd": "2a334730f20a7e8e92b672f3bc05238cf52897ca237732fcc5432a6be815564e",
     "scripts/main.gd.uid": "cac4c13aa0f7d6065030662e0079a30bb90ea705f0ac4c53c0ba426761a2dd57",
     "scripts/menu_touch_guard.gd": "12fba2e85d83c65fc411cfe5e061ce536f47c3250136039e026795b644b4329b",
     "scripts/menu_touch_guard.gd.uid": "1284f532a23d5c5fc670f33f61b2e5e6f285c873f1b320a121a01b3e6c7e08c8",
@@ -1867,6 +1867,8 @@
     "tools/generate_premium_audio.py": "cb13d9ed904d7334dafaa26c9b917e4ba7ec68d0515647e521a224f962e555fe",
     "tools/run_social_tests.ps1": "4bbbae322975ebafd960b1432bb4eae27a282d30e4aec6ead1d51981ba7ca924",
     "tools/validate_daily.py": "c58ac22b74cff86a88e3aeb536d4fd031f3350a26bcd150fdfd435509b330aac",
-    "tools/verify_voice_aar.py": "d67f7eb717d8a23889ee1b214e8a5807cfbae09922eadbdab33b7307ab4a9c48"
+    "tools/verify_voice_aar.py": "d67f7eb717d8a23889ee1b214e8a5807cfbae09922eadbdab33b7307ab4a9c48",
+    "scripts/social_catalog_art.gd": "1279e993f1066fc9a267cda6a5d02eabb97a37a30e299d235d3b1d55a0fab040",
+    "tests/social_catalog_art.gd": "c8c4539ba4e0bc4a42d3b0792416c29727d9603733b7545656bc269fa66b22d7"
   }
 }

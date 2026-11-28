@@ -8,6 +8,7 @@ on:
       - 'scripts/photo_duel_extension_ui.gd'
       - 'scripts/shared_quiz_ui.gd'
       - 'scripts/social_game_backdrop.gd'
+      - 'scripts/social_catalog_art.gd'
       - 'scripts/local_player_setup.gd'
       - 'scripts/main.gd'
       - 'scripts/visual_skin.gd'
@@ -19,6 +20,7 @@ on:
       - 'tests/reference_core_capture.gd'
       - 'tests/open_heart_play_view.gd'
       - 'tests/social_rooms_ui.gd'
+      - 'tests/social_catalog_art.gd'
       - 'tests/social_room_ui_network.gd'
       - 'tests/shared_all_mechanics_ui.gd'
       - 'tests/photo_room_six_ui.gd'
@@ -133,6 +135,9 @@ jobs:
           grep -q 'PARTY_PLAY_VIEW_PASS=true' visual-fixtures.log
           ! grep -E 'SCRIPT ERROR|^ERROR:' visual-fixtures.log
           test -s previews/active-ar-2.png
+          timeout 120 xvfb-run -a godot --audio-driver Dummy --rendering-method gl_compatibility --script res://tests/social_catalog_art.gd -- --capture-dir="$PWD/previews" 2>&1 | tee social-catalog-art.log
+          grep -q 'SOCIAL_CATALOG_ART_PASS' social-catalog-art.log
+          ! grep -q 'SCRIPT ERROR' social-catalog-art.log
           timeout 180 xvfb-run -a godot --audio-driver Dummy --rendering-method gl_compatibility --script res://tests/reference_ui_capture.gd -- --capture-dir="$PWD/previews/all-games" 2>&1 | tee all-games-visual.log
           grep -q 'REFERENCE_NATIVE_RENDER' all-games-visual.log
           ! grep -q 'SCRIPT ERROR' all-games-visual.log

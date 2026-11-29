@@ -106,6 +106,17 @@ func run() -> void:
  var last_row: Control=ui.quiz_scoreboard.get_child(5)
  ui.quiz_shell.scroll.ensure_control_visible(last_row);await process_frame;await process_frame
  ck(last_row.global_position.y+last_row.size.y<=ui.quiz_shell.scroll.global_position.y+ui.quiz_shell.scroll.size.y+1.0,"last standing remains reachable by scrolling")
+ state.quiz={"phase":"question","round":1,"rounds":2,"start_unix_ms":0,"your_answer":null,"more_clues":true,"clues":{"ar":["دليل"],"en":["Clue"]},"question":{"id":"identity-1","mode":"identity","ar":"من أنا؟","en":"Who am I?"}}
+ ui.client.state=state;ui._state(state);await process_frame
+ ck(ui.written_field.visible and ui.written_submit.visible and ui.clue_control.visible,"identity question shows its answer and clue controls")
+ state.quiz.phase="results";state.quiz.answer_labels={"ar":"خريطة","en":"Map"};ui.client.state=state;ui._state(state);await process_frame
+ ck(not ui.written_field.visible and not ui.written_submit.visible and not ui.clue_control.visible,"identity result hides inactive answer and clue controls")
+ ck(ui.quiz_results.text.contains("خريطة"),"identity result keeps the server-revealed answer")
+ state.quiz.phase="question";state.quiz.question.id="identity-2";ui.client.state=state;ui._state(state);await process_frame
+ ck(ui.written_field.visible and ui.written_submit.visible and ui.clue_control.visible,"next identity question restores its controls")
+ state.quiz={"phase":"results","round":1,"rounds":2,"start_unix_ms":0,"your_answer":null,"question":{"id":"order-1","mode":"order","ar":"رتب","en":"Order","steps_ar":["أ","ب"],"steps_en":["A","B"]},"correct_sequence":[0,1]}
+ ui.client.state=state;ui._state(state);await process_frame
+ ck(not ui.order_submit.visible and not ui.order_undo.visible and ui.quiz_results.text.contains("أ"),"order result hides editing controls but keeps the revealed sequence")
  ui.client.queue_free();ui.client=transport;ui.queue_free();await process_frame
  print("ROOM_PLAY_SHELL_PASS="+str(not failed)+" photo/quiz fixed controls, duplicate lock, server reveal")
  quit(1 if failed else 0)

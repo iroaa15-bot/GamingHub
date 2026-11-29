@@ -224,12 +224,12 @@ func _quiz_state(value: Dictionary) -> void:
  if not scene_video.visible:scene_video.stop()
  memory_grid.visible=mechanic=="memory"
  var can_answer: bool=phase=="question" and not bool(value.get("paused",false)) and quiz.get("your_answer")==null and _quiz_now()>=int(quiz.get("start_unix_ms",0))
- written_field.visible=mechanic in ["write","identity"];written_submit.visible=written_field.visible
+ written_field.visible=mechanic in ["write","identity"] and phase=="question";written_submit.visible=written_field.visible
  written_field.editable=can_answer;written_submit.disabled=not can_answer
- clue_control.visible=mechanic=="identity";clue_control.disabled=not can_answer or not bool(quiz.get("more_clues",false))
+ clue_control.visible=mechanic=="identity" and phase=="question";clue_control.disabled=not can_answer or not bool(quiz.get("more_clues",false))
  mechanic_info.visible=mechanic in ["identity","order"]
  if mechanic=="identity":mechanic_info.text="\n".join(quiz.get("clues",{}).get(language,quiz.get("clues",{}).get("en",[])))
- steps_box.visible=mechanic=="order";order_submit.visible=steps_box.visible;order_undo.visible=steps_box.visible
+ steps_box.visible=mechanic=="order";order_submit.visible=steps_box.visible and phase=="question";order_undo.visible=order_submit.visible
  if changed:
   written_field.clear();step_picks.clear();step_controls.clear();memory_controls.clear()
   for child in memory_grid.get_children():child.queue_free()

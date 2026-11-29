@@ -16,6 +16,7 @@ static func style_reference_content(main: Control, kind: String) -> void:
    var stack := child.get_child(0) as VBoxContainer
    if stack != null:
     var emblem := FeedbackEmblem.new();emblem.success=success
+    if success and main.game==1:emblem.game_art=PlaySkin.game_cover(main.game)
     stack.add_child(emblem);stack.move_child(emblem,1)
   elif kind == "question":
    var progress: ProgressBar = null

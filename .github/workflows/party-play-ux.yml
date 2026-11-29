@@ -5,6 +5,7 @@ on:
       - 'scripts/open_heart_play_view.gd'
       - 'scripts/social_room_ui.gd'
       - 'scripts/room_play_shell.gd'
+      - 'scripts/result_trophy.gd'
       - 'scripts/photo_duel_extension_ui.gd'
       - 'scripts/shared_quiz_ui.gd'
       - 'scripts/social_game_backdrop.gd'

@@ -11,6 +11,26 @@ func run() -> void:
  var photo=load("res://scripts/photo_duel_extension_ui.gd").new();root.add_child(photo)
  photo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  photo.client.code="123456";photo.client.player=0;photo.client.capabilities={"voice":true,"room_agreement":true}
+ photo._room_shell.reading_scale=1.5
+ for capacity in range(2,7):
+  var joined: int=capacity-1
+  var connected: Array=[];var confirmed: Array=[]
+  for i in range(capacity):
+   connected.append(i<joined)
+   confirmed.append(i==0)
+  var lobby_state: Dictionary={"capacity":capacity,"joined":joined,"connected":connected,"confirmed":confirmed,"host":0,"room_agreement":true,"started":false,"scores":[]}
+  photo.client.state=lobby_state;photo._state(lobby_state);await process_frame;await process_frame
+  var shell=photo._room_shell
+  ck(shell.lobby_heading.visible and shell.lobby_heading.text.contains(str(joined)) and shell.lobby_heading.text.contains(str(capacity)),"lobby count comes from room state")
+  ck(photo._invite_code.text==photo.client.code and photo._invite_box.get_index()<photo._seats.get_index(),"real invitation code appears before seats")
+  ck(photo._seats.columns==2 and photo._seat_labels[0].get_theme_font_size("font_size")>=21,"large text uses readable seats")
+  for i in range(6):ck(photo._seat_panels[i].visible==(i<capacity),"lobby displays exactly capacity seats")
+  ck(photo._seat_statuses[0].text.contains("جاهز") and photo._seat_statuses[capacity-1].text.contains("متاح"),"readiness and open seat come from room state")
+  if capacity==6:
+   var last_seat: Control=photo._seat_panels[5]
+   shell.scroll.ensure_control_visible(last_seat);await process_frame;await process_frame
+   ck(last_seat.global_position.y+last_seat.size.y<=shell.scroll.global_position.y+shell.scroll.size.y+1.0,"last large-text lobby seat remains reachable")
+ photo._room_shell.reading_scale=1.0
  var state: Dictionary={"capacity":2,"joined":2,"connected":[true,true],"scores":[0,0],"profiles":[],"current":0,"responder":1,"room_agreement":true,"started":true,"primary_mode":"voice","remaining_ms":20000,"timer":30}
  photo.client.state=state;photo._state(state);await process_frame;await process_frame
  var mute: Vector2=photo.voice_mute_button.global_position

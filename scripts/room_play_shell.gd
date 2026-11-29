@@ -17,6 +17,8 @@ var result_banner: PanelContainer
 var result_trophy: Control
 var result_standings: VBoxContainer
 var more_button: Button
+var lobby_heading: Label
+var reading_scale := 1.0
 var phase_key := ""
 var motion: Tween
 var tools_open := false
@@ -36,6 +38,10 @@ func label_node(parent: Node, font_size: int) -> Label:
 
 func setup(room: Control, panel: Control, title_text: String, game_kind: String) -> void:
  host=room;game_panel=panel;game_title=title_text;kind=game_kind
+ var progress_path := "user://progress_v10_all.json"
+ if FileAccess.file_exists(progress_path):
+  var progress: Variant=JSON.parse_string(FileAccess.get_file_as_string(progress_path))
+  if progress is Dictionary:reading_scale=clampf(float(progress.get("reading_scale",1.0)),1.0,1.5)
  host._fixed_voice_labels=true;host._navigation_view=self
  name="RoomPlayShell";set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  offset_left=14;offset_right=-14;offset_top=12;offset_bottom=-12
@@ -53,6 +59,8 @@ func setup(room: Control, panel: Control, title_text: String, game_kind: String)
  scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;add_child(scroll)
  body=VBoxContainer.new();body.size_flags_horizontal=Control.SIZE_EXPAND_FILL
  body.add_theme_constant_override("separation",10);scroll.add_child(body)
+ lobby_heading=label_node(body,roundi(17*reading_scale));lobby_heading.name="LobbyPlayerCount"
+ lobby_heading.add_theme_color_override("font_color",Color("b7eaff"))
  result_trophy=load("res://scripts/result_trophy.gd").new()
  result_trophy.visible=false;body.add_child(result_trophy)
  result_banner=PanelContainer.new()
@@ -94,15 +102,39 @@ func display(snapshot: Dictionary) -> void:
  var paused: bool=bool(snapshot.get("paused",false)) or host.client.capabilities.is_empty()
  notice.text=host.tr_pair("جار استعادة الاتصال · انتظر عودة الغرفة","Reconnecting · waiting for the room") if paused else host.status.text
  notice.visible=paused or not (kind=="photo" and phase=="finished")
- host._seats.reparent(body);body.move_child(host._seats,0);host._seats.show()
+ host._invite_box.reparent(body);host._invite_box.visible=phase=="lobby"
+ host._seats.reparent(body);host._seats.show()
+ lobby_heading.visible=phase=="lobby"
+ if phase=="lobby":
+  body.move_child(host._invite_box,0);body.move_child(lobby_heading,1);body.move_child(host._seats,2)
+  var capacity: int=clampi(int(snapshot.get("capacity",2)),2,6)
+  var joined: int=clampi(int(snapshot.get("joined",0)),0,capacity)
+  var count_text: String="\u200e%d / %d\u200e" % [joined,capacity]
+  lobby_heading.text=host.tr_pair("اللاعبون • %s","Players • %s") % count_text
+  lobby_heading.add_theme_font_size_override("font_size",roundi(17*reading_scale))
+  if reading_scale>=1.25:host._seats.columns=2
+  var invite_style: StyleBox=load("res://scripts/visual_skin.gd").neon_surface(Color("123b73"),Color("4adfff"))
+  host._invite_code.add_theme_stylebox_override("normal",invite_style)
+  host._invite_code.add_theme_stylebox_override("read_only",invite_style)
+  host._invite_code.add_theme_color_override("font_readonly_color",Color("fff1a1"))
+  host._invite_code.add_theme_color_override("font_uneditable_color",Color("fff1a1"))
+ else:body.move_child(host._seats,0)
  for i in range(host._seat_panels.size()):
   host._seat_avatars[i].custom_minimum_size=Vector2(24,24) if phase!="lobby" else Vector2(36,36)
-  host._seat_labels[i].add_theme_font_size_override("font_size",14)
+  host._seat_labels[i].add_theme_font_size_override("font_size",roundi(14*reading_scale) if phase=="lobby" else 14)
+  host._seat_statuses[i].add_theme_font_size_override("font_size",roundi(13*reading_scale) if phase=="lobby" else 14)
   # Keep the active photo player's turn visible after compacting the seats.
   # Quiz games are simultaneous, so they do not receive a turn highlight.
   var active_turn: bool=kind=="photo" and phase=="active" and not paused and int(snapshot.get("current",-1))==i
   var seat_style:=surface(Color("101d42"))
   seat_style.border_color=Color("59e4ff") if active_turn else Color("516ba7")
+  if phase=="lobby":
+   var connected: Array=snapshot.get("connected",[])
+   var confirmed: Array=snapshot.get("confirmed",[])
+   var ready: bool=i<connected.size() and bool(connected[i]) and i<confirmed.size() and bool(confirmed[i])
+   var is_host: bool=i==int(snapshot.get("host",0)) and i<int(snapshot.get("joined",0))
+   seat_style.bg_color=Color("171d54")
+   seat_style.border_color=Color("ffe07b") if is_host else (Color("65e68c") if ready else Color("827de7"))
   seat_style.set_border_width_all(2 if active_turn else 1)
   if active_turn:
    seat_style.shadow_color=Color("35b8ff",.35);seat_style.shadow_size=5
@@ -112,7 +144,6 @@ func display(snapshot: Dictionary) -> void:
    var names: PackedStringArray=host._seat_labels[i].text.split("\n")
    host._seat_labels[i].text=names[0]+" · "+str(int(snapshot.get("scores",[])[i]) if i<snapshot.get("scores",[]).size() else 0)
    if i<snapshot.get("connected",[]).size() and not bool(snapshot.connected[i]):host._seat_labels[i].text+=" ↻"
- host._invite_box.reparent(body);host._invite_box.visible=phase=="lobby"
  host._agreement_box.reparent(body);host._agreement_box.visible=phase=="lobby" and bool(snapshot.get("room_agreement",false))
  game_panel.reparent(body)
  body.move_child(more_button,-1)

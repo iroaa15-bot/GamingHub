@@ -204,13 +204,18 @@ func _ready() -> void:
  clock.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
  _clock_bar=ProgressBar.new()
  _clock_bar.show_percentage=false
- _clock_bar.custom_minimum_size.y=7
+ _clock_bar.custom_minimum_size.y=10
  _clock_bar.mouse_filter=Control.MOUSE_FILTER_IGNORE
  var track := StyleBoxFlat.new()
- track.bg_color=Color("102b4a")
- track.set_corner_radius_all(4)
+ track.bg_color=Color("10234a")
+ track.border_color=Color("3d8bde")
+ track.set_border_width_all(1)
+ track.set_corner_radius_all(6)
  var fill := track.duplicate() as StyleBoxFlat
- fill.bg_color=Color("00cf81")
+ fill.bg_color=Color("a632e9")
+ fill.border_color=Color("e2a3ff")
+ fill.shadow_color=Color("bb53f8",.35)
+ fill.shadow_size=3
  _clock_bar.add_theme_stylebox_override("background",track)
  _clock_bar.add_theme_stylebox_override("fill",fill)
  column.add_child(_clock_bar)

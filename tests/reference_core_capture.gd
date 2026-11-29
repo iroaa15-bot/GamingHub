@@ -46,8 +46,12 @@ func run() -> void:
    main.pause_local_play();await snap(prefix+"-pause");main._resume_local_play()
    if id not in [0,8] and not main.round_bank.is_empty():
     var item: Dictionary=main.round_bank[main.question_index]
-    var answer: String=str(item.get(language,item.get("en","")))
+    # Feedback expects the actual solution, not the question text.
+    var answer: String=main.correct_answer_text(item)
+    assert(not answer.is_empty())
     main.finish_round(true,answer);await snap(prefix+"-correct")
+    # Each feedback capture represents an independent one-question case.
+    main.score=0;main.correct_count=0;main.streak=0;main.session_mistakes=0
     main.show_round();main.finish_round(false,answer);await snap(prefix+"-wrong")
     main.show_results();await snap(prefix+"-results")
    elif id==8:

@@ -1723,7 +1723,7 @@
     "tests/question_policy_rooms.gd": "57fbd4f329389abc7c9f161f7aced23b925e3659ddfcc8017a27c2ab7cec7cab",
     "tests/question_policy_rooms.gd.uid": "7ab39d6b5f6be4839cf2058cfab5c75c6e945e6e7409c072b08ada9ab0fc9d93",
     "tests/reference_catalog_capture.gd": "0139e9978a3fd9f21917d8826f2e964df2e64e425f716fb508154ab19a32def0",
-    "tests/reference_core_capture.gd": "2676025899c7b2cbae574950db5528f03c6328435c2e61ef2e445201140d8175",
+    "tests/reference_core_capture.gd": "067a17c62d89ecdc3ff885326bfe7f795df797019f88260f88db8d7728becec0",
     "tests/reference_game_tile.gd": "d7c5a33008d838f5bfbcc39ff966ca8581786e6f0db893c658e2b4e5dbc76cfc",
     "tests/reference_ui_capture.gd": "b32589e3ddba26b81f232ba12e09fe9526215cfe35bd10cfc0638020ea3bfeb6",
     "tests/reference_ui_capture.gd.uid": "f41765864dd1f1b2a121b90c3e8ee92cb1a04eb8d016aa09780c01ba5663733b",

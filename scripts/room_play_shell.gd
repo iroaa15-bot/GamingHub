@@ -4,7 +4,7 @@ var host: Control
 var game_panel: Control
 var game_title := ""
 var kind := ""
-var background: ColorRect
+var background: Control
 var title: Label
 var notice: Label
 var scroll: ScrollContainer
@@ -40,7 +40,9 @@ func setup(room: Control, panel: Control, title_text: String, game_kind: String)
  name="RoomPlayShell";set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  offset_left=14;offset_right=-14;offset_top=12;offset_bottom=-12
  add_theme_constant_override("separation",8)
- background=ColorRect.new();background.color=Color("0b1032")
+ # Reuse the static starry backdrop for play as well as room entry.
+ # It sits behind the real controls and never intercepts touch input.
+ background=load("res://scripts/visual_skin.gd").new()
  background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  background.mouse_filter=Control.MOUSE_FILTER_IGNORE
  host.add_child(background);host.move_child(background,get_index())
